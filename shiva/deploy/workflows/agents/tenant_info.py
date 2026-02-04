@@ -119,8 +119,8 @@ class TenantInfoQueryFlow(Workflow):
             f"Please summarize the results for the user query: '{user_que}'. "
             f"Here are the results: {result}. "
         )
-        language_prompt = f"Respond strictly in the same language as the{user_que}, translate, or interpret the language under any circumstances. Ensure the response matches the language of the query exactly."
+        # language_prompt = f"Respond strictly in the same language as the{user_que}, translate, or interpret the language under any circumstances. Ensure the response matches the language of the query exactly."
         greeting_response =f"Don't forgot to  add different different  emojis in every response to make the conversation more engaging and friendly.Related {user_que}"
-        prompt = f"{greeting_response}\n{prompt} \n {language_prompt}"
+        prompt = f"{greeting_response}\n{prompt} \n "
         summary = (await self.llm.acomplete(prompt)).text.strip()
         return StopEvent(result=summary)

@@ -150,7 +150,10 @@ class GraphFlow(Workflow):
         sql_query = ev.sql
         user_query = ev.user_query
         schema = ev.schema
-        Graph_result = get_data_analyze_graph(sql_query)        
+        Graph_result = get_data_analyze_graph(sql_query)     
+        print("-----------------")
+        print(Graph_result)
+        print("-----------------")
         prompt = f"""
         You are given:
         - User Query: '{user_query}'

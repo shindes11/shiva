@@ -88,8 +88,8 @@ class InfoFlow(Workflow):
         
         User query: {user_query}
         """
-        language_prompt = f"Respond strictly in the same language as the{user_query}, translate, or interpret the language under any circumstances. Ensure the response matches the language of the query exactly."
+        # language_prompt = f"Respond strictly in the same language as the{user_query}, translate, or interpret the language under any circumstances. Ensure the response matches the language of the query exactly."
         greeting_response =f"Always add smily emojis to make the conversation more engaging and friendly. {user_query}"
-        prompt = f"chat History :{chat_history_prompt}\n {prompt} \n {greeting_response}\n {language_prompt}"
+        prompt = f"chat History :{chat_history_prompt}\n {prompt} \n {greeting_response}"
         response = (await self.llm.acomplete(prompt)).text.strip()
         return StopEvent(result=response)

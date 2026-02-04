@@ -215,10 +215,10 @@ class ProductionReportFlow(Workflow):
             "- Convert to hours if >= 60 minutes.\n"
         )
 
-        language_prompt = (
-            f"Respond strictly in the same language as this user query: '{user_que}'. "
-            "Do not translate to any other language."
-        )
+        # language_prompt = (
+        #     f"Respond strictly in the same language as this user query: '{user_que}'. "
+        #     "Do not translate to any other language."
+        # ) 
 
         greeting_response = (
             "Add a friendly tone to the answer. "
@@ -228,7 +228,7 @@ class ProductionReportFlow(Workflow):
         prompt = (
             f"{greeting_response}\n"
             f"{prompt}\n"
-            f"{language_prompt}\n"
+                
             f"For shift-wise production reports, also follow this template: {shiftwise_production_template}"
         )
 

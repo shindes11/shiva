@@ -101,16 +101,7 @@ class SQLQueryFlow(Workflow):
         Always begin by decoding the JWT  to extract {v2tenant} details.
         Use the extracted `v2tenant` to filter the data accordingly.
 
-       If the user query specifically asks for production status or report, generate an SQL query with the following predefined columns:
-        - sum(total_parts_produced) 
-        - sum(actual_production_time) convert this miliseconds to hours
-        - avg(oee)
-        - sum(downtime) convert this miliseconds to hours.
-        - avg(capacity_utilization)
-        - sum(total_machine_runtime) convert this miliseconds to hours
-        - avg(part_per_hour) covert this into integer.
-        - sum(total_part_produced) yesterdays
-        Also include no of active machines for the specifies time period for which the production status is for.
+       
         If the user ask about cycletime then provide the avg of the cycletime and covert that value  from milisecods to  minutes.
         If the query is machine-specific, provide results for each available machine.
         
@@ -165,6 +156,6 @@ class SQLQueryFlow(Workflow):
         )
         language_prompt = f"Respond strictly in the same language as the{user_que}, translate, or interpret the language under any circumstances. Ensure the response matches the language of the query exactly."
         greeting_response =f"Don't forgot to  add different different  emojis in every response to make the conversation more engaging and friendly.Related {user_que}"
-        prompt = f"{greeting_response}\n{prompt} \n {language_prompt} "
+        prompt = f"{greeting_response}\n{prompt}  "
         summary = (await self.llm.acomplete(prompt)).text.strip()
         return StopEvent(result=summary)

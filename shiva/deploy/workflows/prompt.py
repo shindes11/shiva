@@ -190,17 +190,6 @@ WORKFLOW_PROMPT_TEMPLATE2 = """
     - **Example Questions:**
     - "Give a statistical summary of cycletime for last one year ?"
     - "Show the rolling and EWMA trends for downtime over the last week?"
-#### **** 13 . TenantInfoQueryFlow ****
-    - **Purpose:** Handles part wise all data queries
-    - **Keywords to Match:** “how many, part ” 
-    - **Typical Use Cases:**
-    - Retrieving tenant part wise information based on user queries.
-    - **Example Questions:**
-    - "How many machines are present in my organization?"
-    - "Which are the machines in my organization?"
-    - "Which part is running on particular machine?"
-    - " Give me part wise cycletime ?"
-    - " which part is running today?"
 
 
 ###### ****GcodeGeneratorFlow****
