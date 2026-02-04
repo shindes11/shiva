@@ -1,0 +1,32 @@
+name: MyDeployment
+
+control-plane:
+  port: 8000
+
+default-service: shiva_workflow
+
+services:
+  shiva_workflow:
+    name: shiva workflow
+    source:
+      type: local
+      name: ./workflows
+    path: workflows:shiva_instance
+    pre-install:
+      - pip install --upgrade pip
+    python-dependencies:
+      - llama-index-llms-azure-openai==0.3.2
+      - llama-index-embeddings-azure-openai==0.3.3
+      - llama-index==0.12.35
+      - llama-index-core==0.12.35
+      - llama-index-vector-stores-postgres==0.5.3
+      - sqlalchemy==2.0.37
+      - statsmodels==0.14.4
+      - scipy==1.15.3
+      - pytest==8.3.5
+      - python-dotenv==1.0.1
+      - pyjwt==2.10.1
+      - matplotlib==3.10.3
+      - rapidfuzz==3.13.0
+      - scikit-learn==1.6.1
+      - openai==1.78.1

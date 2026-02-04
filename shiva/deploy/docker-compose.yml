@@ -1,0 +1,41 @@
+services:
+  redis:
+    image: redis:latest
+    hostname: redis
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  apiserver:
+    image: llamaindex/llama-deploy:v0.4.3
+    ports:
+      - "4501:4501"
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./:/opt/app
+    working_dir: /opt/app
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+
+  deploy_workflows:
+    image: llamaindex/llama-deploy:v0.4.3
+    volumes:
+      - ./python_fullstack.yaml:/opt/python_fullstack.yaml
+    working_dir: /opt/
+    depends_on:
+      apiserver:
+        condition: service_started
+    entrypoint: ["llamactl", "-s", "http://apiserver:4501", "-t", "60", "deploy", "python_fullstack.yaml"]
+    restart: on-failure
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
